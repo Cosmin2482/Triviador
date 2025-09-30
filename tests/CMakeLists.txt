@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(triviador_tests CXX)
+set(CMAKE_CXX_STANDARD 20)
+find_package(Catch2 3 REQUIRED)
+add_executable(game_tests GameSessionTests.cpp)
+target_include_directories(game_tests PRIVATE ../shared ../server)
+target_link_libraries(game_tests PRIVATE Catch2::Catch2WithMain nlohmann_json::nlohmann_json)
